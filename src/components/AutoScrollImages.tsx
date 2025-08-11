@@ -188,6 +188,7 @@ export function AutoScrollImages({
               alt={img.alt}
               width={img.width ?? 360}
               height={img.height ?? 240}
+              quality={70}
               className={clsx("rounded-xl object-cover", imageClassName)}
             />
           </div>
