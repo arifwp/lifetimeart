@@ -88,7 +88,7 @@ export const WorkCarousel = ({ data }: { data: WorkItem[] }) => {
                   <QuoteIcon
                     fill={index % 2 === 0 ? "#28282C" : "white"}
                     className={clsx("size-6 flex-shrink-0", {
-                      "text-blue-500": index % 2 === 0,
+                      "text-(--black-primary)": index % 2 === 0,
                       "text-white": index % 2 !== 0,
                     })}
                   />

@@ -188,22 +188,30 @@ export const TestimonialSection = () => {
   const bottom = testimonials.slice(5, 10);
 
   return (
-    <section id="testimonials" className="w-full bg-white">
+    <section id="testimonial" className="w-full bg-white">
       <div
         ref={sectionRef}
         className="w-full max-w-7xl mx-auto py-20 px-6 md:px-10 gap-16 md:gap-24 flex flex-col"
       >
         {/* Title & Subtitle */}
-        <div className="w-full gap-4 flex flex-col justify-center items-center text-center">
+        <motion.div
+          className="w-full gap-4 flex flex-col justify-center items-center text-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
           <TitleBadge title="Testimonials" />
+
           <h2 className="text-3xl md:text-5xl font-medium text-[var(--black-primary,_#111827)]">
             Hear from our clients
           </h2>
+
           <p className="max-w-[700px] text-[var(--black-secondary,_#4B5563)] text-base md:text-lg">
             Hear from our happy clients about their experience working with
             Refit and the quality of our craftsmanship.
           </p>
-        </div>
+        </motion.div>
 
         {/* Autoscroll Testimonial Card */}
         <div className="flex flex-col gap-8 md:gap-12">

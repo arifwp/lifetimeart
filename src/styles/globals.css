@@ -49,8 +49,25 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+
+#about,
+#service,
+#our-work,
+#faq,
+#contact {
+  scroll-margin-top: 120px; 
+}
+
 body {
   font-family: Manrope, sans-serif;
+}
+
+.input-primary {
+  @apply w-full px-3 py-2 text-base text-(--black-primary) outline outline-[#DBDAD9] bg-[#FAFAFA] outline-offset-[-1px] rounded-md
 }
 
 :root {

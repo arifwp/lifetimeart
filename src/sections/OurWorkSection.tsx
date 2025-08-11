@@ -1,7 +1,10 @@
+"use client";
+
 import { TitleBadge } from "@/components/TitleBadge";
 import { WorkCard } from "@/components/WorkCard";
 import { WorkCarousel } from "@/components/WorkCarousel";
 import clsx from "clsx";
+import { motion } from "framer-motion";
 
 export interface WorkItem {
   id: number;
@@ -72,10 +75,16 @@ const works: WorkItem[] = [
 
 export const OurWorkSection = () => {
   return (
-    <section id="ourwork" className="w-full bg-white">
+    <section id="our-work" className="w-full bg-white">
       <div className="w-full max-w-7xl mx-auto py-20 px-10 gap-24 flex flex-col">
         {/* Title & Subtitle */}
-        <div className="w-full gap-4 flex flex-col justify-center items-center">
+        <motion.div
+          className="w-full gap-4 flex flex-col justify-center items-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
           <TitleBadge title="Our work" />
 
           <h1 className="text-5xl text-center font-medium text-(--black-primary)">
@@ -83,17 +92,28 @@ export const OurWorkSection = () => {
           </h1>
 
           <p className="max-w-100 text-center text-(--black-secondary) text-base font-normal">
-            See how we’ve transformed homes with our expert craftsmanship and
-            attention to detail.
+            See how we&apos;ve transformed homes with our expert craftsmanship
+            and attention to detail.
           </p>
-        </div>
+        </motion.div>
 
         {/* Desktop */}
         <div className="hidden lg:flex w-full gap-10 xl:gap-0 flex-col">
           {works.map((item, index) => (
-            <div key={item.id} className={clsx("xl:h-screen")}>
+            <motion.div
+              key={item.id}
+              className={clsx("xl:h-screen")}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{
+                duration: 0.6,
+                ease: "easeOut",
+                delay: index * 0.15,
+              }}
+            >
               <WorkCard data={item} index={index} />
-            </div>
+            </motion.div>
           ))}
         </div>
 

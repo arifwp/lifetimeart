@@ -80,10 +80,16 @@ export const ServiceSection = () => {
   };
 
   return (
-    <section className="w-full bg-[#FAFAFA]">
+    <section id="service" className="w-full bg-[#FAFAFA]">
       <div className="w-full max-w-7xl mx-auto py-20 px-10 gap-24 flex flex-col">
         {/* Title & Subtitle */}
-        <div className="w-full gap-4 flex flex-col justify-center items-center">
+        <motion.div
+          className="w-full gap-4 flex flex-col justify-center items-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
           <TitleBadge title="Services" />
 
           <h1 className="text-5xl text-center font-medium text-(--black-primary)">
@@ -93,10 +99,10 @@ export const ServiceSection = () => {
           <p className="text-(--black-secondary) text-center text-base font-normal">
             Find out which one of our services fit the needs of your project
           </p>
-        </div>
+        </motion.div>
 
         {/* Content */}
-        <div className="w-full gap-20 flex flex-col sm:flex-row">
+        <div className="w-full gap-20 flex flex-col lg:flex-row">
           {/* Image */}
           <div className="flex flex-1 justify-center items-center">
             <motion.div

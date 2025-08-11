@@ -1,5 +1,8 @@
+"use client";
+
 import { AutoScrollImages } from "@/components/AutoScrollImages";
 import { TitleBadge } from "@/components/TitleBadge";
+import { motion, easeOut } from "framer-motion";
 
 interface AboutImageItem {
   id: number;
@@ -70,24 +73,68 @@ const aboutStateRows: AboutStateItem[] = [
 ];
 
 export const AboutUsSection = () => {
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.2,
+      },
+    },
+  };
+
+  const titleVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.3, ease: easeOut },
+    },
+  };
+
+  const paragraphVariants = {
+    hidden: { opacity: 0, x: 50 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.3, ease: easeOut, delay: 0.4 },
+    },
+  };
+
+  const statVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.3, ease: easeOut },
+    },
+  };
+
   return (
-    <div className="w-full bg-white">
-      <div className="w-full flex flex-col">
-        <div className="max-w-7xl mx-auto py-20 px-10 gap-20 flex flex-col sm:flex-row sm:items-center sm:justify-between">
-          {/* Badge & Title */}
-          <div className="flex flex-1 flex-col">
-            {/* Badge About Us */}
+    <section id="about" className="w-full bg-white">
+      <div className="w-full flex flex-col max-w-7xl mx-auto px-10">
+        {/* Title & Pill */}
+        <motion.div
+          className="flex flex-col lg:flex-row lg:items-center lg:justify-between py-30 gap-20"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          <motion.div
+            variants={titleVariants}
+            className="gap-1 flex flex-1 flex-col"
+          >
             <TitleBadge title="About us" />
-
-            {/* Title */}
-            <h1 className="text-black text-center font-medium text-[40px] xl:text-[48px]">
-              Home Improvement Specialists
+            <h1 className="text-black text-start font-medium text-[40px] xl:text-[48px] whitespace-pre-line">
+              {"Home Improvement Specialists".split(" ").join("\n")}
             </h1>
-          </div>
+          </motion.div>
 
-          {/* Paragraph */}
-          <div className="mt-20 sm:mt-0 flex flex-1 flex-col">
-            <p className="text-xl text-center text-black font-normal">
+          {/* Intro Paragraph */}
+          <motion.div
+            variants={paragraphVariants}
+            className="flex flex-1 flex-col"
+          >
+            <p className="text-xl text-start text-black font-normal">
               Welcome to LifetimeArt , your trusted home improvement experts,
               dedicated to transforming homes with precision and care. With
               years of experience in building kitchens, bathrooms, garages, and
@@ -96,14 +143,14 @@ export const AboutUsSection = () => {
               to life while ensuring clear communication and expert guidance at
               every step. Let’s create a home you’ll love!
             </p>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Autoscroll Images */}
-        <div className="py-10">
+        <div>
           <AutoScrollImages
             images={images}
-            speed={50} // px/sec
+            speed={50}
             resumeAutoscrollDelay={1200}
             gapClassName="gap-6"
             imageClassName="h-[300px] w-[420px] shadow-md"
@@ -113,9 +160,19 @@ export const AboutUsSection = () => {
         </div>
 
         {/* Stats Row */}
-        <div className="w-full max-w-7xl mx-auto py-20 px-10 gap-30 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <motion.div
+          className="py-30 gap-30 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
           {aboutStateRows.map((item) => (
-            <div key={item.id} className="flex flex-col">
+            <motion.div
+              key={item.id}
+              className="flex flex-col"
+              variants={statVariants}
+            >
               <p className="text-[72px] font-light">{item.count}</p>
 
               <p className="text-[20px] font-semibold">{item.title}</p>
@@ -123,10 +180,10 @@ export const AboutUsSection = () => {
               <p className="text-base font-normal text-[#3D3D47]">
                 {item.description}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
-    </div>
+    </section>
   );
 };
