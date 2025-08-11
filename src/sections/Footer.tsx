@@ -19,7 +19,10 @@ export const Footer = () => {
           {/* Wrap Content */}
           <div className="w-full gap-10 flex flex-col lg:flex-row justify-start lg:justify-between">
             {/* Logo */}
-            <div className="gap-[5px] flex flex-3">
+            <Link
+              href={`${process.env.NEXT_PUBLIC_FE_URL}`}
+              className="gap-[5px] flex flex-3"
+            >
               <div className="relative w-8 h-8 aspect-square">
                 <Image src={"/images/logo.svg"} alt="Logo" fill />
               </div>
@@ -27,7 +30,7 @@ export const Footer = () => {
               <p className="text-[23.2px] font-medium text-white">
                 LifetimeArt
               </p>
-            </div>
+            </Link>
 
             {/* Menu Footer */}
             <div className="gap-[17px] flex flex-1 flex-col">

@@ -5,6 +5,7 @@ import clsx from "clsx";
 import { AnimatePresence, easeOut, motion, easeInOut } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 
 export interface MenuItem {
@@ -22,6 +23,8 @@ const navbarMenus: MenuItem[] = [
 ];
 
 export const Navbar = () => {
+  const router = useRouter();
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -120,9 +123,10 @@ export const Navbar = () => {
         >
           {/* Logo */}
           <motion.div
-            className="gap-4 flex items-center"
+            className="gap-4 flex items-center cursor-pointer"
             {...fadeInFromTop}
             transition={{ duration: 0.8, ease: "easeOut" }}
+            onClick={() => router.push(`${process.env.NEXT_PUBLIC_FE_URL}`)}
           >
             <div className="relative w-8 h-8">
               <Image

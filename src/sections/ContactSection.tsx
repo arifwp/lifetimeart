@@ -71,7 +71,7 @@ export const ContactSection = () => {
               <h4 className="font-semibold text-lg text-white">Follow Us</h4>
 
               <div className="w-full gap-5 flex">
-                <div className="relative w-6 h-6 aspect-square">
+                <div className="relative w-6 h-6 aspect-square cursor-pointer">
                   <Image
                     className="object-contain"
                     alt="Logo Instagram"
@@ -80,7 +80,7 @@ export const ContactSection = () => {
                   />
                 </div>
 
-                <div className="relative w-6 h-6 aspect-square">
+                <div className="relative w-6 h-6 aspect-square cursor-pointer">
                   <Image
                     className="object-contain"
                     alt="Logo Tiktok"
@@ -89,7 +89,7 @@ export const ContactSection = () => {
                   />
                 </div>
 
-                <div className="relative w-6 h-6 aspect-square">
+                <div className="relative w-6 h-6 aspect-square cursor-pointer">
                   <Image
                     className="object-contain"
                     alt="Logo X"
